@@ -29,7 +29,7 @@ groupitems <- list()
 # Process each group
 for (k in seq_along(groups_unique)) {
   grp_name <- groups_unique[k]
-  
+  print(grp_name)
   # Get all rows matching this group
   grp_rows <- datain[datain[[1]] == grp_name, ]
   
@@ -115,7 +115,6 @@ for (k in seq_along(groups_unique)) {
     if (!is.na(q_param) && q_param != "") {
       data_url <- paste0(data_url, URLencode(paste0('&', q_param, '="', q_val, '"')))
     }
-    
     # Download raw CSV content
     data_resp <- tryCatch({
       res <- GET(data_url, timeout(15))
@@ -233,7 +232,7 @@ for (k in seq_along(groups_unique)) {
     
     for (j in 1:nrow(grp_rows)) {
       val <- ind[[j]][[time_str]]
-      if (!is.null(val) && val != "NaN") {
+      if (length(val) > 0 && !is.na(val) && val != "NaN") {
         row_vec <- c(row_vec, list(val))
         notnullrow <- TRUE
       } else {
